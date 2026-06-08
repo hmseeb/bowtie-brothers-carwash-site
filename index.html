@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bowtie Brothers Carwash – Professional car wash and detailing services. Get a sparkling clean car with our expert team. Call now for a quote!" />
+  <meta name="keywords" content="car wash, auto detailing, carwash, bowtie brothers, vehicle cleaning, interior cleaning, exterior wash" />
+  <meta property="og:title" content="Bowtie Brothers Carwash" />
+  <meta property="og:description" content="Professional car wash and detailing services. Drive in dirty, drive out shining." />
+  <meta property="og:type" content="website" />
+  <title>Bowtie Brothers Carwash | Professional Auto Detailing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+  <style>
+    /* =========================================================
+       CSS RESET & BASE
+    ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-dark:   #0a1628;
+      --blue-mid:    #0f2a52;
+      --blue-accent: #1a4fa0;
+      --blue-light:  #2e7de9;
+      --cyan:        #00c6ff;
+      --white:       #ffffff;
+      --off-white:   #f4f7fb;
+      --gray-light:  #e8edf5;
+      --gray-mid:    #8a9bbf;
+      --gray-dark:   #3a4a6b;
+      --text-body:   #2d3a52;
+      --gold:        #f5a623;
+      --gold-dark:   #d4891a;
+
+      --font-heading: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --font-body:    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --shadow-sm:  0 2px 8px rgba(10,22,40,.08);
+      --shadow-md:  0 6px 24px rgba(10,22,40,.14);
+      --shadow-lg:  0 16px 48px rgba(10,22,40,.22);
+
+      --transition: .25s ease;
+      --max-w: 1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.0625rem;
+      color: var(--gray-dark);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: .9375rem;
+      cursor: pointer;
+      border: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--blue-dark);
+    }
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,166,35,.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-blue {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+    .btn-blue:hover {
+      background: var(--blue-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(46,125,233,.4);
+    }
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: var(--blue-dark);
+      box-shadow: 0 2px 20px rgba(0,0,0,.3);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text .brand {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+
+    .nav-logo-text .sub {
+      font-size: .6875rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.85);
+      font-size: .9375rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-phone {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: .9375rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: var(--blue-dark);
+      padding: 24px;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 999;
+      border-top: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,.85);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .mobile-menu .btn { width: 100%; justify-content: center; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1800&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,22,40,.88) 0%,
+        rgba(15,42,82,.75) 50%,
+        rgba(26,79,160,.5) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px 24px 80px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,198,255,.15);
+      border: 1px solid rgba(0,198,255,.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      color: var(--cyan);
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,.8);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .hero-stat {
+      color: var(--white);
+    }
+
+    .hero-stat .num {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .hero-stat .label {
+      font-size: .8125rem;
+      color: rgba(255,255,255,.65);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.5);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll svg { opacity: .6; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* =========================================================
+       TRUST BAR
+    ========================================================= */
+    .trust-bar {
+      background: var(--blue-dark);
+      padding: 20px 24px;
+    }
+
+    .trust-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.75);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       SERVICES
+    ========================================================= */
+    .services {
+      padding: 96px 24px;
+      background: var(--off-white);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .service-card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.1875rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: .9375rem;
+      color: var(--gray-dark);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--blue-accent);
+    }
+
+    .service-price span {
+      font-size: .8125rem;
+      font-weight: 500;
+      color: var(--gray-mid);
+    }
+
+    /* =========================================================
+       HOW IT WORKS
+    ========================================================= */
+    .how-it-works {
+      padding: 96px 24px;
+      background: var(--white);
+    }
+
+    .how-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .how-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .how-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+
+    .how-badge {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      background: var(--blue-dark);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .how-badge .big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .how-badge .small {
+      font-size: .8125rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.4;
+    }
+
+    .how-steps {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .how-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: .9375rem;
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       PRICING
+    ========================================================= */
+    .pricing {
+      padding: 96px 24px;
+      background: var(--blue-dark);
+    }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .pricing-header .section-title { color: var(--white); }
+    .pricing-header .section-subtitle { color: rgba(255,255,255,.65); margin: 0 auto; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      transition: transform var(--transition), background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      background: var(--blue-light);
+      border-color: transparent;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.1);
+    }
+
+    .pricing-card.featured:hover {
+      background: var(--blue-light);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 20px; right: -28px;
+      background: var(--gold);
+      color: var(--blue-dark);
+      font-size: .6875rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 36px;
+      transform: rotate(45deg);
+      transform-origin: center;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .desc {
+      font-size: .875rem;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 24px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+
+    .price .currency { font-size: 1.25rem; font-weight: 700; color: var(--white); }
+    .price .amount   { font-size: 3rem; font-weight: 900; color: var(--white); line-height: 1; }
+    .price .period   { font-size: .875rem; color: rgba(255,255,255,.55); }
+
+    .pricing-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9375rem;
+      color: rgba(255,255,255,.85);
+    }
+
+    .pricing-features li svg {
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .pricing-features li.missing {
+      color: rgba(255,255,255,.35);
+    }
+
+    .pricing-features li.missing svg {
+      color: rgba(255,255,255,.25);
+    }
+
+    /* =========================================================
+       GALLERY
+    ========================================================= */
+    .gallery {
+      padding: 96px 24px;
+      background: var(--off-white);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+    }
+
+    .gallery-item:first-child img { height: 360px; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay span {
+      color: var(--white);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       TESTIMONIALS
+    ========================================================= */
+    .testimonials {
+      padding: 96px 24px;
+      background: var(--white);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--off-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border-left: 4px solid var(--blue-light);
+      transition: box-shadow var(--transition);
+    }
+
+    .testimonial-card:hover { box-shadow: var(--shadow-md); }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .stars svg { color: var(--gold); }
+
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      color: var(--gray-dark);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: .9375rem;
+      color: var(--blue-dark);
+    }
+
+    .author-since {
+      font-size: .8125rem;
+      color: var(--gray-mid);
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    .contact {
+      padding: 96px 24px;
+      background: var(--off-white);
+    }
+
+    .contact-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 16px; }
+
+    .contact-info .section-subtitle { margin-bottom: 40px; }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-card-icon svg { color: var(--white); }
+
+    .contact-card-text strong {
+      display: block;
+      font-size: .8125rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--gray-mid);
+      margin-bottom: 4px;
+    }
+
+    .contact-card-text a,
+    .contact-card-text span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      transition: color var(--transition);
+    }
+
+    .contact-card-text a:hover { color: var(--blue-light); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      color: var(--gray-dark);
+      padding: 8px 12px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+    }
+
+    .hours-row .day { font-weight: 600; color: var(--blue-dark); }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-wrap p {
+      font-size: .9375rem;
+      color: var(--gray-dark);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      font-size: .9375rem;
+      font-family: inherit;
+      color: var(--text-body);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      background: var(--white);
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(46,125,233,.15);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; }
+
+    /* =========================================================
+       CTA BANNER
+    ========================================================= */
+    .cta-banner {
+      position: relative;
+      padding: 80px 24px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=1800&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta-banner-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,.92) 0%, rgba(26,79,160,.85) 100%);
+    }
+
+    .cta-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .cta-banner p {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 36px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .footer {
+      background: var(--blue-dark);
+      padding: 64px 24px 32px;
+      color: rgba(255,255,255,.7);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand { }
+
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: .9rem;
+      line-height: 1.7;
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: background var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--blue-light); }
+
+    .footer-col h4 {
+      font-size: .9375rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: .9rem;
+      color: rgba(255,255,255,.6);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-bottom p { font-size: .875rem; }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: .875rem;
+      color: rgba(255,255,255,.5);
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-links a:hover { color: var(--white); }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 46px;
+      height: 46px;
+      background: var(--blue-light);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 900;
+      border: none;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .back-top:hover { transform: translateY(-3px); }
+
+    /* =========================================================
+       TOAST
+    ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 28px;
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: .9375rem;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all .3s ease;
+      max-width: 320px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .how-inner    { grid-template-columns: 1fr; gap: 48px; }
+      .how-img-wrap { order: -1; }
+      .how-img-wrap img { height: 380px; }
+
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-phone { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-stats   { gap: 24px; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; }
+
+      .cta-actions { flex-direction: column; align-items: center; }
+
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item:first-child {
+        grid-column: span 1;
+      }
+      .gallery-item:first-child img { height: 240px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Bowtie Brothers Carwash home">
+      <div class="nav-logo-icon" aria-hidden="true">🎀</div>
+      <div class="nav-logo-text">
+        <span class="brand">Bowtie Brothers</span>
+        <span class="sub">Carwash</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="tel:+15595550188" class="nav-phone" aria-label="Call us">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        (559) 555-0188
+      </a>
+      <a href="#contact" class="btn btn-primary">Get a Quote</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile menu">
+  <a href="#services"     onclick="closeMobile()">Services</a>
+  <a href="#how-it-works" onclick="closeMobile()">How It Works</a>
+  <a href="#pricing"      onclick="closeMobile()">Pricing</a>
+  <a href="#gallery"      onclick="closeMobile()">Gallery</a>
+  <a href="#contact"      onclick="closeMobile()">Contact</a>
+  <a href="tel:+15595550188" class="btn btn-outline" onclick="closeMobile()">📞 (559) 555-0188</a>
+  <a href="#contact"      class="btn btn-primary"  onclick="closeMobile()">Get a Quote</a>
+</div>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="home" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge" aria-label="Status: Open now">Open Now</div>
+
+    <h1>
+      Drive In Dirty,<br>
+      <span class="highlight">Drive Out Shining.</span>
+    </h1>
+
+    <p class="hero-tagline">
+      Bowtie Brothers Carwash delivers a premium clean every time — from a quick exterior rinse to a full interior detail. Your car deserves the best.
+    </p>
+
+    <div class="hero-actions">
+      <a href="tel:+15595550188" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Call Now
+      </a>
+      <a href="#services" class="btn btn-outline">
+        Explore Services
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats" role="list" aria-label="Business statistics">
+      <div class="hero-stat" role="listitem">
+        <div class="num">12K+</div>
+        <div class="label">Cars Washed</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="num">4.9★</div>
+        <div class="label">Avg. Rating</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="num">10+</div>
+        <div class="label">Years in Business</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="num">100%</div>
+        <div class="label">Satisfaction Guaranteed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TRUST BAR
+============================================================ -->
+<div class="trust-bar" role="complementary" aria-label="Trust signals">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      Eco-Friendly Products
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      Fast 15-Minute Service
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      100% Satisfaction Guarantee
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Family-Owned &amp; Operated
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path></svg>
+      Serving the Valley Since 2014
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section class="services" id="services" aria-label="Our services">
+  <div class="services-header container">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Professional Carwash &amp; Detailing Services</h2>
+    <p class="section-subtitle">From a fast exterior wash to a deep full-detail, the Bowtie Brothers have you covered with every service your vehicle needs.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=80"
+        alt="Exterior car wash showing a vehicle being rinsed with water at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">💧</div>
+        <h3>Exterior Wash</h3>
+        <p>Our signature exterior wash removes road grime, bird droppings, and surface contaminants using soft-touch foam and a high-pressure rinse that won't scratch your paint.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$12 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&auto=format&fit=crop&q=80"
+        alt="Interior car cleaning with vacuum and dashboard wipe-down service at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">✨</div>
+        <h3>Interior Cleaning</h3>
+        <p>We vacuum floors and seats, wipe down all surfaces, clean windows from the inside, and leave your cabin smelling fresh. A clean interior makes every drive more enjoyable.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$25 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&auto=format&fit=crop&q=80"
+        alt="Professional full-detail service including paint correction and polish at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">🔆</div>
+        <h3>Full Detail</h3>
+        <p>Our most comprehensive service combines a thorough exterior wash, clay bar treatment, paint polish, interior deep-clean, leather conditioning, and tire shine for a showroom finish.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$120 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&auto=format&fit=crop&q=80"
+        alt="Hand wax and paint protection coating applied to a vehicle at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">🛡️</div>
+        <h3>Wax &amp; Paint Protection</h3>
+        <p>Protect your investment with our hand-applied carnauba wax or ceramic coating. Creates a durable barrier against UV rays, road salt, and environmental contaminants.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$45 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&auto=format&fit=crop&q=80"
+        alt="Tire and wheel cleaning service with high-gloss tire dressing at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">🔩</div>
+        <h3>Tire &amp; Wheel Detail</h3>
+        <p>Deep-clean your wheels and tires using iron remover, stiff brushes, and finish with a glossy tire dressing. Clean wheels make your whole vehicle pop.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$20 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <img
+        class="service-card-img"
+        src="https://images.unsplash.com/photo-1561553543-e4c7b608b98d?w=600&auto=format&fit=crop&q=80"
+        alt="Odor elimination and interior freshening service at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="600" height="210"
+      />
+      <div class="service-card-body">
+        <div class="service-icon" aria-hidden="true">🌬️</div>
+        <h3>Odor Elimination</h3>
+        <p>Stubborn smells from pets, smoke, or food? Our ozone treatment and enzyme-based cleaners neutralize odors at the molecular level — not just mask them.</p>
+        <div class="service-card-footer">
+          <div class="service-price">$35 <span>starting from</span></div>
+          <a href="#pricing" class="btn btn-blue">View Plans</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HOW IT WORKS
+============================================================ -->
+<section class="how-it-works" id="how-it-works" aria-label="How it works">
+  <div class="how-inner container">
+    <div class="how-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&auto=format&fit=crop&q=80"
+        alt="Bowtie Brothers Carwash technician carefully hand-washing a vehicle"
+        loading="lazy"
+        width="800" height="520"
+      />
+      <div class="how-badge" aria-label="Over 12,000 happy customers">
+        <div class="big">12K+</div>
+        <div class="small">Happy customers<br>and counting</div>
+      </div>
+    </div>
+
+    <div class="how-text">
+      <div class="section-label">Our Process</div>
+      <h2 class="section-title">Simple, Fast &amp; Thorough Every Time</h2>
+      <p class="section-subtitle">Getting your car sparkling clean has never been easier. Drive in, let us do the work, and drive out with a smile.</p>
+
+      <ol class="how-steps" aria-label="Steps in our carwash process">
+        <li class="how-step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <div class="step-content">
+            <h4>Pull In &amp; Choose Your Service</h4>
+            <p>Drive in and one of our friendly team members will greet you, assess your vehicle, and recommend the right service package for your needs.</p>
+          </div>
+        </li>
+        <li class="how-step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <div class="step-content">
+            <h4>We Get to Work</h4>
+            <p>Our trained technicians use premium products and proven techniques to clean, protect, and shine every inch of your vehicle — inside and out.</p>
+          </div>
+        </li>
+        <li class="how-step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <div class="step-content">
+            <h4>Final Inspection</h4>
+            <p>Before we hand back the keys, we do a full walk-around inspection to make sure your vehicle meets our exacting standards — no spots missed.</p>
+          </div>
+        </li>
+        <li class="how-step">
+          <div class="step-num" aria-hidden="true">4</div>
+          <div class="step-content">
+            <h4>Drive Away Gleaming</h4>
+            <p>Hop back in and enjoy that fresh-car feeling. Most services are completed in under 30 minutes so you can get on with your day.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRICING
+============================================================ -->
+<section class="pricing" id="pricing" aria-label="Pricing plans">
+  <div class="pricing-header container">
+    <div class="section-label" style="color:var(--cyan)">Transparent Pricing</div>
+    <h2 class="section-title">Choose the Right Wash for You</h2>
+    <p class="section-subtitle">No hidden fees. No surprises. Just a sparkling clean car at a fair price.</p>
+  </div>
+
+  <div class="pricing-grid container">
+
+    <div class="pricing-card">
+      <h3>Basic Wash</h3>
+      <p class="desc">Quick exterior clean — in and out.</p>
+      <div class="price">
+        <span class="currency">$</span>
+        <span class="amount">12</span>
+        <span class="period">&nbsp;/ visit</span>
+      </div>
+      <ul class="pricing-features" role="list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Exterior rinse &amp; foam wash
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Window clean (exterior)
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Tire rinse
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Air dry
+        </li>
+        <li class="missing">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Interior vacuum
+        </li>
+        <li class="missing">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Wax &amp; polish
+        </li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="popular-badge" aria-label="Most popular plan">Popular</div>
+      <h3>Bowtie Special</h3>
+      <p class="desc">Our best-selling all-in-one package.</p>
+      <div class="price">
+        <span class="currency">$</span>
+        <span class="amount">45</span>
+        <span class="period">&nbsp;/ visit</span>
+      </div>
+      <ul class="pricing-features" role="list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Everything in Basic Wash
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Full interior vacuum
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Dashboard &amp; console wipe
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Tire dressing &amp; shine
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Air freshener
+        </li>
+        <li class="missing">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Paint polish &amp; clay bar
+        </li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Full Detail</h3>
+      <p class="desc">The ultimate showroom treatment.</p>
+      <div class="price">
+        <span class="currency">$</span>
+        <span class="amount">120</span>
+        <span class="period">&nbsp;/ visit</span>
+      </div>
+      <ul class="pricing-features" role="list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Everything in Bowtie Special
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Clay bar &amp; paint correction
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Carnauba hand wax
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Leather conditioning
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Engine bay clean
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Priority scheduling
+        </li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     GALLERY
+============================================================ -->
+<section class="gallery" id="gallery" aria-label="Photo gallery">
+  <div class="gallery-header container">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">See the Difference</h2>
+    <p class="section-subtitle" style="margin:0 auto">A picture is worth a thousand words. Check out some of the vehicles we've transformed.</p>
+  </div>
+
+  <div class="gallery-grid container" role="list">
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?w=900&auto=format&fit=crop&q=80"
+        alt="Gleaming black sedan freshly washed and waxed at Bowtie Brothers Carwash"
+        loading="lazy"
+        width="900" height="360"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Exterior Wash &amp; Wax</span></div>
+    </div>
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&auto=format&fit=crop&q=80"
+        alt="Red sports car exterior detail showing mirror-like paint finish"
+        loading="lazy"
+        width="600" height="240"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Paint Protection</span></div>
+    </div>
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1596220524095-7ac7476d21d5?w=600&auto=format&fit=crop&q=80"
+        alt="Clean and spotless car interior after full detailing service"
+        loading="lazy"
+        width="600" height="240"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Interior Detail</span></div>
+    </div>
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop&q=80"
+        alt="Luxury vehicle with polished rims after wheel and tire detailing"
+        loading="lazy"
+        width="600" height="240"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Wheel Detail</span></div>
+    </div>
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&auto=format&fit=crop&q=80"
+        alt="White SUV gleaming after exterior wash and tire shine service"
+        loading="lazy"
+        width="600" height="240"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Full Exterior Wash</span></div>
+    </div>
+    <div class="gallery-item" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&auto=format&fit=crop&q=80"
+        alt="Classic car showing showroom-quality finish after full detail at Bowtie Brothers"
+        loading="lazy"
+        width="600" height="240"
+      />
+      <div class="gallery-overlay" aria-hidden="true"><span>Showroom Detail</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="testimonials" id="testimonials" aria-label="Customer testimonials">
+  <div class="testimonials-header container">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle" style="margin:0 auto">Don't take our word for it — hear from real Bowtie Brothers Carwash customers.</p>
+  </div>
+
+  <div class="testimonials-grid container">
+
+    <article class="testimonial-card">
+      <div class="stars" aria-label="5 out of 5 stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      </div>
+      <blockquote>"I've been coming here for three years and the quality is always consistent. The Full Detail package is absolutely worth it — my truck looks brand new every time. Friendly staff too!"</blockquote>
+      <div class="testimonial-author">
+        <img
+          class="author-avatar"
+          src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&h=100&auto=format&fit=crop&q=80"
+          alt="Portrait of Marcus T., loyal customer of Bowtie Brothers Carwash"
+          loading="lazy" width="48" height="48"
+        />
+        <div>
+          <div class="author-name">Marcus T.</div>
+          <div class="author-since">Customer since 2021</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="testimonial-card">
+      <div class="stars" aria-label="5 out of 5 stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      </div>
+      <blockquote>"My kids left the interior an absolute disaster. I brought it in for the Bowtie Special and they transformed it. Seriously impressive work — couldn't believe it was the same car. Highly recommend!"</blockquote>
+      <div class="testimonial-author">
+        <img
+          class="author-avatar"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&auto=format&fit=crop&q=80"
+          alt="Portrait of Sarah L., satisfied Bowtie Brothers Carwash customer"
+          loading="lazy" width="48" height="48"
+        />
+        <div>
+          <div class="author-name">Sarah L.</div>
+          <div class="author-since">Customer since 2022</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="testimonial-card">
+      <div class="stars" aria-label="5 out of 5 stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      </div>
+      <blockquote>"Fast, affordable, and thorough. I get the Basic Wash every other week and it keeps my commuter car looking great without breaking the bank. The team is professional and always gets it right."</blockquote>
+      <div class="testimonial-author">
+        <img
+          class="author-avatar"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&auto=format&fit=crop&q=80"
+          alt="Portrait of David R., regular Bowtie Brothers Carwash customer"
+          loading="lazy" width="48" height="48"
+        />
+        <div>
+          <div class="author-name">David R.</div>
+          <div class="author-since">Customer since 2020</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section class="contact" id="contact" aria-label="Contact us">
+  <div class="contact-inner container">
+
+    <div class="contact-info">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Visit Us or Get a Quote</h2>
+      <p class="section-subtitle">Have a question about our services or want to book a detail? Reach out — we'd love to help.</p>
+
+      <div class="contact-cards">
+
+        <div class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <div class="contact-card-text">
+            <strong>Phone</strong>
+            <a href="tel:+15595550188">(559) 555-0188</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <div class="contact-card-text">
+            <strong>Email</strong>
+            <a href="mailto:hello@bowtiebrotherscarwash.com">hello@bowtiebrotherscarwash.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="contact-card-text">
+            <strong>Address</strong>
+            <span>4820 N Blackstone Ave, Fresno, CA 93726</span>
+          </div>
+        </div>
+
+      </div>
+
+      <h3 style="font-size:1rem;font-weight:700;color:var(--blue-dark);margin-bottom:16px;">Hours of Operation</h3>
+      <div class="hours-grid" role="table" aria-label="Business hours">
+        <div class="hours-row" role="row">
+          <span class="day" role="cell">Mon – Fri</span>
+          <span role="cell">7:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="day" role="cell">Saturday</span>
+          <span role="cell">7:00 AM – 6:00 PM</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="day" role="cell">Sunday</span>
+          <span role="cell">8:00 AM – 5:00 PM</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="day" role="cell">Holidays</span>
+          <span role="cell">Hours may vary</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h3>Request a Quote</h3>
+      <p>Fill out the form and we'll get back to you within one business hour.</p>
+      <form id="quoteForm" aria-label="Quote request form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="John" required autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" />
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service...</option>
+            <option value="basic">Basic Wash – $12</option>
+            <option value="bowtie-special">Bowtie Special – $45</option>
+            <option value="full-detail">Full Detail – $120</option>
+            <option value="wax">Wax &amp; Paint Protection – $45+</option>
+            <option value="wheels">Tire &amp; Wheel Detail – $20+</option>
+            <option value="odor">Odor Elimination – $35+</option>
+            <option value="other">Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Details (optional)</label>
+          <textarea id="message" name="message" placeholder="Tell us about your vehicle or any special requests..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          Send Request
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CTA BANNER
+============================================================ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="cta-banner-bg" aria-hidden="true"></div>
+  <div class="cta-banner-content">
+    <h2>Ready for a Spotless Ride?</h2>
+    <p>Drop by today or give us a call — no appointment needed for our express services. Your car will thank you.</p>
+    <div class="cta-actions">
+      <a href="tel:+15595550188" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Call Now
+      </a>
+      <a href="#contact" class="btn btn-outline">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" aria-label="Bowtie Brothers Carwash">
+          <div class="nav-logo-icon" aria-hidden="true">🎀</div>
+          <div class="nav-logo-text">
+            <span class="brand">Bowtie Brothers</span>
+            <span class="sub">Carwash</span>
+          </div>
+        </a>
+        <p>Family-owned and operated since 2014, Bowtie Brothers Carwash is committed to delivering a premium clean with eco-friendly products and genuine care for every vehicle.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#" aria-label="Google Reviews">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1.086-9.26H17v-1.48h-6.086v1.48zm0 2.96H17v-1.48h-6.086v1.48zm0-5.92H17V8.3h-6.086v1.48zM7 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm0 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul role="list">
+          <li><a href="#pricing">Basic Wash</a></li>
+          <li><a href="#pricing">Bowtie Special</a></li>
+          <li><a href="#pricing">Full Detail</a></li>
+          <li><a href="#services">Wax &amp; Protection</a></li>
+          <li><a href="#services">Tire &amp; Wheel Detail</a></li>
+          <li><a href="#services">Odor Elimination</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul role="list">
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul role="list">
+          <li>
+            <a href="tel:+15595550188">📞 (559) 555-0188</a>
+          </li>
+          <li>
+            <a href="mailto:hello@bowtiebrotherscarwash.com">✉️ hello@bowtiebrotherscarwash.com</a>
+          </li>
+          <li>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">📍 4820 N Blackstone Ave<br>&nbsp;&nbsp;&nbsp;&nbsp;Fresno, CA 93726</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> Bowtie Brothers Carwash. All rights reserved.</p>
+      <nav class="footer-bottom-links" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // ── Navbar scroll effect ──────────────────────────────────────
+  const navbar  = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 60);
+    backTop.classList.toggle('visible', y > 400);
+  }, { passive: true });
+
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Mobile menu ───────────────────────────────────────────────
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  // Close mobile menu on outside click
+  document.addEventListener('click', (e) => {
+    if (!navbar.contains(e.target) && !mobileMenu.contains(e.target)) {
+      closeMobile();
+    }
+  });
+
+  // ── Toast helper ──────────────────────────────────────────────
+  const toast = document.getElementById('toast');
+
+  function showToast(msg, duration = 4000) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), duration);
+  }
+
+  // ── Quote form ────────────────────────────────────────────────
+  document.getElementById('quoteForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    // Basic validation
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+
+    required.forEach(field => {
+      if (!field.value.trim()) {
+        valid = false;
+        field.style.borderColor = '#e53e3e';
+        field.addEventListener('input', () => { field.style.borderColor = ''; }, { once: true });
+      }
+    });
+
+    if (!valid) {
+      showToast('⚠️ Please fill in all required fields.');
+      return;
+    }
+
+    // Simulate submission
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      form.reset();
+      btn.innerHTML = 'Send Request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>';
+      btn.disabled = false;
+      showToast('✅ Thanks! We\'ll be in touch shortly.');
+    }, 1200);
+  });
+
+  // ── Footer year ───────────────────────────────────────────────
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  // ── Hero background parallax ──────────────────────────────────
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.transform = `scale(1.05) translateY(${y * 0.3}px)`;
+      }
+    }, { passive: true });
+  }
+
+  // ── Intersection observer: fade-in on scroll ──────────────────
+  const observerOptions = {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Apply initial styles and observe
+  const fadeTargets = document.querySelectorAll(
+    '.service-card, .how-step, .pricing-card, .gallery-item, .testimonial-card, .contact-card'
+  );
+
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    fadeTargets.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = `opacity .5s ease ${i * 0.08}s, transform .5s ease ${i * 0.08}s`;
+      observer.observe(el);
+    });
+  }
+</script>
+
+</body>
+</html>
